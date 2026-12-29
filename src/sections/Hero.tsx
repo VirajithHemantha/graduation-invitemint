@@ -44,7 +44,7 @@ export function Hero({ c, open }: { c: Config; open: boolean }) {
         </div>
         <button type="button" className="h-scroll" onClick={() => ref.current?.nextElementSibling?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })}>
           {c.hero.scroll}
-          <svg viewBox="0 0 28 58" aria-hidden="true"><rect x="3" y="2" width="22" height="36" rx="11" /><path className="hs-dot" d="M14 10v6" /><path className="hs-arrow" d="M7 45l7 7 7-7" /></svg>
+          <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M3 3l9 8 9-8" /></svg>
         </button>
       </div>
     </section>
