@@ -1,0 +1,18 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+data/
+
+# Files from the previous project: kept on this computer, never published
+/public/pre/
+/public/Bunny_*.mp4
+/metadata.json
+/archive/
+/public/*.png
+/tools/build_art.py
+/tools/build_photos.py

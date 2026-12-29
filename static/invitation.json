@@ -1,0 +1,72 @@
+{
+  "_note": "Everything personal lives here. All details, photos and the graduate are SAMPLES - replace before sharing.",
+  "site": { "url": "" },
+  "theme": {
+    "navy": "#172337",
+    "gold": "#C9A45C",
+    "ivory": "#FAF4E8",
+    "black": "#242424",
+    "champagne": "#E3D3B8",
+    "highlight": "#EBD29A"
+  },
+  "fonts": { "rsAlecFile": "" },
+  "title": "The Golden Journey",
+  "tagline": "From Dreams to Achievements",
+  "opening": { "heading": "A Dream Fulfilled", "hint": "Tap the Cap to Begin" },
+  "graduate": {
+    "name": "Kavindu Jayasinghe",
+    "firstName": "Kavindu",
+    "signature": "Kavindu Jayasinghe",
+    "photo": "/photos/graduate.webp",
+    "photoFocus": "50% 40%"
+  },
+  "university": {
+    "name": "University of Moratuwa",
+    "logo": "/art/logo-uom.webp",
+    "faculty": "Faculty of Engineering",
+    "degree": "Bachelor of Science of Engineering Honours",
+    "classOf": "Class of 2027"
+  },
+  "hero": { "eyebrow": "The Celebration of a Milestone", "heading": "I Did It!", "scroll": "Scroll Down" },
+  "event": {
+    "name": "The Graduation Ceremony",
+    "date": "2027-02-20",
+    "guestArrival": "08:30",
+    "ceremonyTime": "09:00",
+    "utcOffset": "+05:30"
+  },
+  "venue": {
+    "name": "Bandaranaike Memorial International Conference Hall",
+    "address": "BMICH, Colombo 07",
+    "country": "Sri Lanka",
+    "line": "A magnificent setting for a moment worth remembering.",
+    "photo": "/art/hall.webp",
+    "photoFocus": "50% 50%",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Bandaranaike%20Memorial%20International%20Conference%20Hall%2C%20Bauddhaloka%20Mawatha%2C%20Colombo%2007%2C%20Sri%20Lanka"
+  },
+  "message": "Every dream begins with a little courage. Every achievement carries a beautiful story.",
+  "invitation": {
+    "guestFallback": "Mr. & Mrs. Perera",
+    "paragraphs": [
+      "With immense joy and gratitude, I invite you to join me in celebrating one of the most meaningful milestones of my life.",
+      "Your presence will make this special occasion even more memorable as I celebrate the completion of my university journey and the beginning of a new chapter."
+    ],
+    "closing": "With love and gratitude,"
+  },
+  "gratitude": {
+    "heading": "To Everyone Who Made This Possible",
+    "lines": [
+      "Behind every achievement are the people who believed in us, encouraged us and stood beside us.",
+      "To my parents, family, lecturers and friends — thank you for being part of this incredible journey.",
+      "This achievement belongs to all of us."
+    ],
+    "closing": "With heartfelt gratitude,"
+  },
+  "rsvp": { "deadline": "2027-02-15", "endpoint": "/api/rsvp", "maxGuests": 10 },
+  "gift": { "message": ["Dream Big.", "Work Hard.", "Stay Humble."] },
+  "footer": {
+    "heading": "The Tassel Was Worth the Hassle",
+    "lines": ["One chapter ends.", "A beautiful new journey begins."],
+    "thanks": "Thank you for being part of my journey."
+  }
+}
