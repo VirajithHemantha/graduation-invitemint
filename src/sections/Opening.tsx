@@ -4,7 +4,7 @@ import { Art, Cap } from '../components/Art';
 import { Cert, unroll } from '../components/Cert';
 import { burstAt, gsap, reduced } from '../motion';
 
-export function Opening({ c, onReveal, onDone }: { c: Config; onReveal: () => void; onDone: () => void }) {
+export function Opening({ c, onTap, onReveal, onDone }: { c: Config; onTap: () => void; onReveal: () => void; onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null), cert = useRef<HTMLDivElement>(null);
   const [tapped, setTapped] = useState(false), tl = useRef<gsap.core.Timeline>(null);
   useLayoutEffect(() => { unroll(cert.current!, 0); const f = () => { if (!tl.current) unroll(cert.current!, 0); }; addEventListener('resize', f); return () => removeEventListener('resize', f); }, []);
@@ -12,7 +12,7 @@ export function Opening({ c, onReveal, onDone }: { c: Config; onReveal: () => vo
 
   const open = () => {
     if (tapped) return;
-    setTapped(true);
+    setTapped(true); onTap();
     const q = gsap.utils.selector(root);
     if (reduced) { onReveal(); gsap.to(root.current, { opacity: 0, duration: 0.6, onComplete: onDone }); return; }
     const el = cert.current!, st = { p: 0 }, vh = innerHeight;

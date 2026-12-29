@@ -13,6 +13,7 @@
   "title": "The Golden Journey",
   "tagline": "From Dreams to Achievements",
   "opening": { "heading": "A Dream Fulfilled", "hint": "Tap the Cap to Begin" },
+  "music": { "file": "/music/canon-in-d.mp3", "volume": 0.55 },
   "graduate": {
     "name": "Kavindu Jayasinghe",
     "firstName": "Kavindu",

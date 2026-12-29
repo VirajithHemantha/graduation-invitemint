@@ -17,6 +17,7 @@ Everything personal is in **`static/invitation.json`**: names, university, logo,
 | --- | --- |
 | `graduate.photo` | Put a square picture (about 800px) in `static/photos/` and write `/photos/file.jpg` |
 | `university.logo` | Transparent PNG, WebP or SVG in `static/art/` |
+| `music` | `file` is any MP3 in `static/music/`; `volume` 0 to 1 (iPhones ignore it and use the phone's volume). Leave `file` empty for no music |
 | `event.*` | `2027-02-20`, `09:00` (24-hour); `utcOffset` `+05:30` is Asia/Colombo |
 | `site.url` | Your public address, so WhatsApp previews can show the portrait |
 | `fonts.rsAlecFile` | Put the licensed RS Alec web font in `static/fonts/` and write e.g. `/fonts/rs-alec.woff2`. Marcellus is used until then |
@@ -27,6 +28,10 @@ Everything personal is in **`static/invitation.json`**: names, university, logo,
 
 - **Own server** (`npm start`) or local development: replies are saved to `data/rsvps.csv`.
 - **Static hosting** (Vercel, Netlify): follow `google-apps-script/Code.gs` to save replies to a Google Sheet, then put its URL in `rsvp.endpoint`. Until then the form shows an error instead of pretending it worked.
+
+## Music
+
+Pachelbel's Canon in D (public domain), arranged for this site and rendered by `tools/build_music.py` from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) samples (CC0; piano recorded by Simon Dalzell, Ivy Audio). It starts when a guest taps the cap, and the round button turns it off.
 
 ## Folders
 

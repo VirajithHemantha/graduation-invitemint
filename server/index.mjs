@@ -18,12 +18,19 @@ createServer(async (req, res) => {
     let s = await stat(file).catch(() => null);
     if (s?.isDirectory()) { file = path.join(file, 'index.html'); s = await stat(file).catch(() => null); }
     if (!s) { res.writeHead(404).end('Not found'); return; }
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (range && (range[1] || range[2]) && file.endsWith('.mp3')) {
+      const start = range[1] ? +range[1] : Math.max(0, s.size - +range[2]), end = range[1] && range[2] ? Math.min(+range[2], s.size - 1) : s.size - 1;
+      if (start > end) { res.writeHead(416, { 'Content-Range': `bytes */${s.size}` }).end(); return; }
+      res.writeHead(206, { 'Content-Type': 'audio/mpeg', 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${s.size}`, 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400' });
+      createReadStream(file, { start, end }).pipe(res); return;
+    }
     const hashed = url.pathname.startsWith('/assets/');
     const zip = /\.(js|css|html|json|svg)$/.test(file) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
     res.writeHead(200, {
       'Content-Type': TYPES[path.extname(file).slice(1).toLowerCase()] || 'application/octet-stream',
       ...(zip ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : { 'Content-Length': s.size }),
-      'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : /\.(webp|png|jpe?g)$/i.test(file) ? 'public, max-age=86400' : 'no-cache',
+      'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : /\.(webp|png|jpe?g|mp3)$/i.test(file) ? 'public, max-age=86400' : 'no-cache',
     });
     const stream = createReadStream(file);
     (zip ? stream.pipe(createGzip()) : stream).pipe(res);

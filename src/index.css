@@ -210,6 +210,10 @@ fieldset { border: 0; padding: 0; margin-top: 20px; text-align: left; } .pick { 
 .f-body { padding-top: 21svh; text-shadow: 0 1px 14px rgba(10, 14, 28, .75); } .f-body h2 { color: #fff4d9; margin-bottom: 22px; } .f-line { font: 400 1.26rem/1.4 var(--serif); color: var(--highlight); } .f-name { font: 400 min(14vw, 5.2rem)/1.15 var(--script); margin-top: 34px; } .f-body p { } .f-body .f-name { font-weight: 400; } .f-thanks { font: 400 1.22rem/1.35 var(--serif) !important; margin-top: 28px; text-wrap: balance; }
 .f-orn { display: flex; justify-content: center; align-items: center; margin-top: 9svh; padding-bottom: 7svh; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .5)); } .f-orn > img { width: 74px; --grow: 0; transition: --grow 2.8s ease-in-out; mask: linear-gradient(0deg, #000 calc(var(--grow) * 112% - 12%), transparent calc(var(--grow) * 112%)); } .f-orn.in > img { --grow: 1; } .f-orn .cap { width: 92px; margin-inline: -8px; }
 
+/* music button */
+.music { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 110; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1.5px solid var(--gold); border-radius: 50%; background: rgba(23, 35, 55, .86); color: var(--highlight); cursor: pointer; box-shadow: 0 5px 14px rgba(50, 32, 6, .35); }
+.music svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .music ellipse { fill: currentColor; } .music:not(.on) { opacity: .8; }
+
 /* pause loops off screen */
 .off, .off *, .off::before, .off::after { animation-play-state: paused !important; }
 

@@ -4,6 +4,7 @@ export interface Config {
   fonts: { rsAlecFile: string };
   title: string; tagline: string;
   opening: { heading: string; hint: string };
+  music: { file: string; volume: number };
   graduate: { name: string; firstName: string; signature: string; photo: string; photoFocus?: string };
   university: { name: string; logo: string; faculty: string; degree: string; classOf: string };
   hero: { eyebrow: string; heading: string; scroll: string };
